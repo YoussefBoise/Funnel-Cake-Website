@@ -138,13 +138,6 @@ window.SITE_DATA = {
             "status": "unconfirmed"
         },
         {
-            "priority": 5,
-            "name": "Boise Music Festival",
-            "location": "Garden City, Idaho",
-            "year": 2027,
-            "status": "unconfirmed"
-        },
-        {
             "priority": 6,
             "name": "Snake River Stampede",
             "location": "Nampa, Idaho",
@@ -196,6 +189,7 @@ window.SITE_DATA = {
     ],
  // Add only public, confirmed events. Dates YYYY-MM-DD.
  events:[
+   {"name":"Boise Music Festival","start":"2027-06-26","end":"2027-06-26","hours":"Festival: 10 AM – 10 PM","address":"Expo Idaho, 5610 N Glenwood St, Garden City, ID 83714","description":"Come find Idaho Five Star Funnel Cake at the 2027 Boise Music Festival! Trailer service hours and booth location to be announced.","url":"https://boisemusicfestival.com/","status":"confirmed"},
    // {name:"Event",start:"2027-06-01",end:"2027-06-02",hours:"11 AM – 8 PM",address:"Street, City, ID",description:"",url:"https://example.com",status:"confirmed"}
    // status can also be "cancelled" for announcements.
  ],
