@@ -44,7 +44,26 @@ function menu(id,items){
 }
 menu("featured",d.menu.filter(m=>m.featured).slice(0,3));menu("menu-items",d.menu);filters("menu-filters",d.menu.map(m=>m.category),v=>menu("menu-items",d.menu.filter(m=>v==="All"||m.category===v)));
 const today=c.dateKey(new Date(),d.business.timezone),events=c.upcoming(d.events,today);
-function eventList(id,items){const b=$(id);if(!b)return;b.replaceChildren();if(!items.length)return empty(b,"No events announced. Check back for updates.");for(const e of items){const a=el("article",null,"event"),info=el("div"),links=el("div");info.append(el("h3",e.name),el("p",[e.address,e.hours].filter(Boolean).join(" · ")));if(e.description)info.append(el("p",e.description));if(e.status==="cancelled")info.append(el("strong","Cancelled"));else if(e.status==="confirmed")info.append(el("strong","Accepted","event-status"));if(e.address)link(links,"Directions ↗",c.maps(e.address));if(e.url)link(links,"Event website ↗",e.url);a.append(el("strong",fmt(e.start)+(e.end&&e.end!==e.start?" – "+fmt(e.end):"")),info,links);b.append(a);}}
+function eventList(id, items) {
+    const box = $(id);
+    if (!box) return;
+    box.replaceChildren();
+    if (!items.length) return empty(box, "No events announced. Check back for updates.");
+    for (const e of items) {
+        const row = el("article", null, "event");
+        const info = el("div");
+        const meta = el("div", null, "event-meta");
+        info.append(el("h3", e.name), el("p", [e.address, e.hours].filter(Boolean).join(" · ")));
+        if (e.description) info.append(el("p", e.description));
+        const status = e.status === "cancelled" ? ["Cancelled", "cancelled"] :
+            id === "past" ? ["Completed", "completed"] : ["Accepted", "accepted"];
+        meta.append(el("span", status[0], "event-status " + status[1]));
+        if (e.address) link(meta, "Directions ↗", c.maps(e.address));
+        if (e.url) link(meta, "Event website ↗", e.url);
+        row.append(el("strong", fmt(e.start) + (e.end && e.end !== e.start ? " – " + fmt(e.end) : "")), info, meta);
+        box.append(row);
+    }
+}
 eventList("home-events",events.slice(0,3));eventList("events",events);eventList("past",d.events.filter(e=>e.status==="confirmed"&&(e.end||e.start)<today).sort((a,b)=>b.start.localeCompare(a.start)));
 if($("month")){const months=new Set();for(const e of events){let dt=new Date(e.start.slice(0,7)+"-01T00:00:00Z");const end=(e.end||e.start).slice(0,7);for(let i=0;i<120&&dt.toISOString().slice(0,7)<=end;i++){months.add(dt.toISOString().slice(0,7));dt.setUTCMonth(dt.getUTCMonth()+1);}}for(const m of [...months].sort()){const o=el("option",new Intl.DateTimeFormat("en-US",{month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(m+"-01T12:00:00Z")));o.value=m;$("month").append(o);}$("month").onchange=()=>{const m=$("month").value;eventList("events",events.filter(e=>!m||(e.start.slice(0,7)<=m&&(e.end||e.start).slice(0,7)>=m)));};}
 if($("weekly"))for(const [day,s] of Object.entries(d.weekly)){const tr=el("tr"),th=el("th",day),td=el("td");th.scope="row";if(s?.address)link(td,"Open map ↗",c.maps(s.address));else td.textContent="—";tr.append(th,el("td",s?[s.location,s.address].filter(Boolean).join(" · "):"Not announced"),el("td",s?.hours||"—"),td);$("weekly").append(tr);}
@@ -105,9 +124,10 @@ if (targetEventsBox && Array.isArray(d.targetEvents)) {
         article.append(
             el("strong", String(event.year)),
             info,
-            el("span", "Not confirmed")
+            el("div", null, "event-meta")
         );
 
+        article.lastElementChild.append(el("span", "Not confirmed", "event-status unconfirmed"));
         targetEventsBox.append(article);
     }
 
