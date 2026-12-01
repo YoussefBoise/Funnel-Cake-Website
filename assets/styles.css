@@ -1025,3 +1025,43 @@ footer a:hover {
         margin-bottom: 28px;
     }
 }
+
+/* Event rows: consistent date, description and status columns. */
+.event {
+    grid-template-columns: minmax(110px, 140px) minmax(0, 1fr) minmax(128px, 180px);
+    gap: 20px;
+    align-items: start;
+}
+.event > strong { padding-top: 4px; }
+.event h3 { overflow-wrap: anywhere; }
+.event p { margin-top: 6px; overflow-wrap: anywhere; }
+.event-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    text-align: right;
+}
+.event-status {
+    display: inline-block;
+    width: max-content;
+    max-width: 100%;
+    padding: 5px 12px;
+    border: 1px solid #111;
+    border-radius: 4px;
+    font-size: .8rem;
+    font-weight: 750;
+    line-height: 1.4;
+}
+.event-status.accepted { background: #111; color: #fff; }
+.event-status.unconfirmed, .event-status.cancelled, .event-status.completed {
+    background: #fff;
+    color: #333;
+    border-color: #aaa;
+}
+.event-meta a { font-size: .85rem; line-height: 1.4; }
+@media (max-width: 650px) {
+    .event { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+    .event-meta { align-items: flex-start; text-align: left; flex-direction: row; flex-wrap: wrap; gap: 10px; }
+    .event > strong { padding-top: 0; font-size: .85rem; }
+}
